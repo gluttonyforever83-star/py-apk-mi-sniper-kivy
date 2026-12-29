@@ -1,1 +1,0 @@
-# py-apk-mi-sniper-kivy
