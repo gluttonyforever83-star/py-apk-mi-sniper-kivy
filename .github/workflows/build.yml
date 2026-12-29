@@ -33,6 +33,12 @@ jobs:
       - name: Build
         run: |
           sed -i "s/__VC__/${{ github.run_number }}/" buildozer.spec
+          buildozer -v android debug || true
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          SM=$(find $SDK -name sdkmanager -type f | head -n1)
+          yes | $SM --sdk_root=$SDK --licenses > /dev/null || true
+          $SM --sdk_root=$SDK "build-tools;34.0.0" "platform-tools" "platforms;android-33"
+          sed -i "s/^\[app\]$/[app]\nandroid.skip_update = True/" buildozer.spec
           buildozer -v android debug
       - name: Save keystore
         run: |
